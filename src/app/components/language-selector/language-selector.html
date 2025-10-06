@@ -1,5 +1,10 @@
-<p class="mt-5">Language selector</p>
-<select name="language" id="language">
+<p class="mt-5 ms-2">Language selector</p>
+<select
+  class="border border-gray-300 rounded-md p-2 mt-2 ms-2"
+  name="language"
+  id="language"
+  (change)="changeLanguage($event)"
+>
   @for (language of languages(); track $index) {
     <option value="{{ language.code }}">{{ language.flag }} {{ language.code }}</option>
   }
