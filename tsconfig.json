@@ -16,8 +16,8 @@
     "module": "preserve",
     "baseUrl": "./src",
     "paths": {
+      "@env/*": ["environments/*"],
       "*": ["app/*"],
-      "@env/*": ["environments/*"]
     },
   },
   "angularCompilerOptions": {
