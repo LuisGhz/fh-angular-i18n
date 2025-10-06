@@ -5,12 +5,18 @@ import {
   writeResponseToNodeResponse,
 } from '@angular/ssr/node';
 import express from 'express';
+import cookieParser from 'cookie-parser';
 import { join } from 'node:path';
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
 const app = express();
 const angularApp = new AngularNodeAppEngine();
+
+/**
+ * Parse cookies for SSR
+ */
+app.use(cookieParser());
 
 /**
  * Example Express Rest API endpoints can be defined here.
@@ -40,7 +46,10 @@ app.use(
  */
 app.use((req, res, next) => {
   angularApp
-    .handle(req)
+    .handle(req, {
+      REQUEST: () => req,
+      RESPONSE: () => res,
+    })
     .then((response) =>
       response ? writeResponseToNodeResponse(response, res) : next(),
     )
