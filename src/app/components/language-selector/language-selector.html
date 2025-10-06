@@ -1,1 +1,6 @@
-<p>language-selector works!</p>
+<p class="mt-5">Language selector</p>
+<select name="language" id="language">
+  @for (language of languages(); track $index) {
+    <option value="{{ language.code }}">{{ language.flag }} {{ language.code }}</option>
+  }
+</select>
