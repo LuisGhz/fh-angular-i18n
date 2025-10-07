@@ -1,7 +1,7 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { SsrCookieService } from 'ngx-cookie-service-ssr';
-import { LanguageService } from 'services/Language.service';
+import { LanguageService } from 'services/language.service';
 
 @Component({
   selector: 'app-root',
