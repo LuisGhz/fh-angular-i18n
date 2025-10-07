@@ -1,9 +1,10 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { LanguageService } from 'services/language.service';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'language-selector',
-  imports: [],
+  imports: [TranslatePipe],
   templateUrl: './language-selector.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
