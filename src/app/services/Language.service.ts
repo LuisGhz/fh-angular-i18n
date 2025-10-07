@@ -1,12 +1,17 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { SsrCookieService } from 'ngx-cookie-service-ssr';
 
 @Injectable({ providedIn: 'root' })
 export class LanguageService {
   cookie = inject(SsrCookieService);
+  #translateService = inject(TranslateService);
+  currentLang = signal('');
 
   changeLanguage(lang: string) {
     console.log(`Language changed to: ${lang}`);
     this.cookie.set('lang', lang);
+    this.#translateService.use(lang);
+    this.currentLang.set(lang);
   }
 }
