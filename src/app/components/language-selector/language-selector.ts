@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { LanguageService } from 'services/Language.service';
+import { LanguageService } from 'services/language.service';
 
 @Component({
   selector: 'language-selector',
@@ -9,6 +9,7 @@ import { LanguageService } from 'services/Language.service';
 })
 export class LanguageSelector {
   #languageService = inject(LanguageService);
+  currentLang = this.#languageService.currentLang;
 
   languages = signal([
     { code: 'en', flag: '🇺🇸' },

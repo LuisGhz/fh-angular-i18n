@@ -4,8 +4,11 @@
   name="language"
   id="language"
   (change)="changeLanguage($event)"
+  [value]="currentLang()"
 >
   @for (language of languages(); track $index) {
-    <option value="{{ language.code }}">{{ language.flag }} {{ language.code }}</option>
+    <option [value]="language.code" [selected]="currentLang() === language.code">
+      {{ language.flag }} {{ language.code }}
+    </option>
   }
 </select>
