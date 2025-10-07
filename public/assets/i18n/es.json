@@ -20,11 +20,16 @@
     "pro": {
       "name": "Plan Pro",
       "price": 20,
+      "support": "Soporte 24/7",
+      "access": "Acceso a eventos especiales",
       "description": "Descripción del plan pro"
     },
     "enterprise": {
       "name": "Plan Empresarial",
       "price": 30,
+      "support": "Soporte 24/7",
+      "access": "Acceso a eventos especiales",
+      "chiefSupport": "Soporte con un gestor de cuenta dedicado",
       "description": "Descripción del plan empresarial"
     }
   }

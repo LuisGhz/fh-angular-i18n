@@ -14,14 +14,22 @@
     },
     "basic": {
       "name": "Basic Plan",
+      "price": 9.99,
       "description": "Basic plan description"
     },
     "pro": {
       "name": "Pro Plan",
+      "price": 20,
+      "support": "24/7 Support",
+      "access": "Access to special events",
       "description": "Pro plan description"
     },
     "enterprise": {
       "name": "Enterprise Plan",
+      "price": 30,
+      "support": "24/7 Support",
+      "access": "Access to special events",
+      "chiefSupport": "Support with a dedicated account manager",
       "description": "Enterprise plan description"
     }
   }
