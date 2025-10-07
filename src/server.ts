@@ -4,6 +4,7 @@ import {
   isMainModule,
   writeResponseToNodeResponse,
 } from '@angular/ssr/node';
+import { REQUEST } from '@angular/core';
 import express from 'express';
 import cookieParser from 'cookie-parser';
 import { join } from 'node:path';
@@ -45,14 +46,13 @@ app.use(
  * Handle all other requests by rendering the Angular application.
  */
 app.use((req, res, next) => {
+  const providers = new Map();
+  providers.set(REQUEST, () => req);
+  providers.set('RESPONSE', () => res);
+
   angularApp
-    .handle(req, {
-      REQUEST: () => req,
-      RESPONSE: () => res,
-    })
-    .then((response) =>
-      response ? writeResponseToNodeResponse(response, res) : next(),
-    )
+    .handle(req, providers)
+    .then((response) => (response ? writeResponseToNodeResponse(response, res) : next()))
     .catch(next);
 });
 
